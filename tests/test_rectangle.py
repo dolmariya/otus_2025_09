@@ -16,3 +16,9 @@ def test_rectangle_perimeter(side_a, side_b, perimeter):
 def test_rectangle_negative_side(side_a, side_b):
     with pytest.raises(ValueError):
         Rectangle(side_a, side_b)
+
+@pytest.mark.parametrize(("side_a1", "side_b1", "side_a2", "side_b2", "sum_area"), [(3, 5, 4, 6, 39), (3.5, 5.5, 4.5, 6.5, 48.5)], ids=['integer', 'float'])
+def test_rectangle_add_area(side_a1, side_b1, side_a2, side_b2, sum_area):
+    s1 = Rectangle(side_a1, side_b1)
+    s2 = Rectangle(side_a2, side_b2)
+    assert round(s1.add_area(s2), 4) == sum_area, f"Sum of the areas of the rectangles must be {sum_area}"

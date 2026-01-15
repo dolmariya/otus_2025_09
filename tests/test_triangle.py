@@ -21,3 +21,10 @@ def test_triangle_perimeter(side_a, side_b, side_c, perimeter):
 def test_triangle_negative_side(side_a, side_b, side_c):
     with pytest.raises(ValueError):
         Triangle(side_a, side_b, side_c)
+
+@pytest.mark.parametrize(("side_a1", "side_b1", "side_c1", "side_a2", "side_b2", "side_c2", "sum_area"),
+                                 [(3, 8, 10, 4, 6, 9, 19.4839), (3.5, 8.5, 10.5, 4.5, 6.5, 9.5, 26.2847)], ids=['integer', 'float'])
+def test_triangle_add_area(side_a1, side_b1, side_c1, side_a2, side_b2, side_c2, sum_area):
+        s1 = Triangle(side_a1, side_b1, side_c1)
+        s2 = Triangle(side_a2, side_b2, side_c2)
+        assert round(s1.add_area(s2), 4) == sum_area, f"Sum of the areas of the triangles must be {sum_area}"

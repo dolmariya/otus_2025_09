@@ -17,3 +17,9 @@ def test_circle_negative_radius(side_negative):
     radius = side_negative
     with pytest.raises(ValueError):
         Circle(radius)
+
+@pytest.mark.parametrize(("side_a", "side_b", "sum_area"), [(3, 5, 106.8142), (3.5, 5.5, 133.5177)], ids=['integer', 'float'])
+def test_circle_add_area(side_a, side_b, sum_area):
+    s1 = Circle(side_a)
+    s2 = Circle(side_b)
+    assert round(s1.add_area(s2), 4) == sum_area, f"Sum of the areas of the circles with radius {side_a} and {side_b} must be {sum_area}"
